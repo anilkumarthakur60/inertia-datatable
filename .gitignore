@@ -1,0 +1,23 @@
+/vendor/
+node_modules/
+dist/
+coverage/
+/composer.lock
+/package-lock.json
+/yarn.lock
+.idea/
+.vscode/
+.phpunit.result.cache
+.DS_Store
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Tool caches
+/docs/.vitepress/cache/
+.eslintcache
+*.tsbuildinfo
+.phpunit.cache/
+.pint.cache

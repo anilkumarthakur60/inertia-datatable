@@ -1,0 +1,22 @@
+* text=auto eol=lf
+
+# Keep Composer archives to the Laravel package only.
+/.github          export-ignore
+/docs             export-ignore
+/packages         export-ignore
+/tests            export-ignore
+/.editorconfig    export-ignore
+/.gitattributes   export-ignore
+/.gitignore       export-ignore
+/package.json     export-ignore
+/pnpm-lock.yaml   export-ignore
+/pnpm-workspace.yaml export-ignore
+/CONTRIBUTING.md  export-ignore
+/.idea            export-ignore
+/.githooks        export-ignore
+/.prettierrc.json export-ignore
+/.prettierignore  export-ignore
+/eslint.config.mjs export-ignore
+/phpstan.neon.dist export-ignore
+/pint.json        export-ignore
+/scripts          export-ignore
