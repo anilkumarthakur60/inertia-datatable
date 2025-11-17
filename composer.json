@@ -1,0 +1,65 @@
+{
+  "name": "anil/inertia-datatable",
+  "description": "Server-side Laravel data tables for Inertia.js with Vue 3 and React adapters.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": [
+    "laravel",
+    "inertia",
+    "datatable",
+    "vue",
+    "react",
+    "pagination",
+    "search",
+    "sorting"
+  ],
+  "require": {
+    "php": "^8.3",
+    "ext-mbstring": "*",
+    "illuminate/database": "^12.0 || ^13.0",
+    "illuminate/http": "^12.0 || ^13.0",
+    "illuminate/support": "^12.0 || ^13.0"
+  },
+  "require-dev": {
+    "larastan/larastan": "^3.16",
+    "laravel/pint": "^1.33",
+    "orchestra/testbench": "^10.0 || ^11.0",
+    "pestphp/pest": "^4.0 || ^5.0",
+    "pestphp/pest-plugin-laravel": "^4.0 || ^5.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Anil\\InertiaDataTable\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Anil\\InertiaDataTable\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "vendor/bin/pest",
+    "test:coverage": "vendor/bin/pest --coverage",
+    "analyse": "vendor/bin/phpstan analyse --memory-limit=1G",
+    "format": "vendor/bin/pint",
+    "format:check": "vendor/bin/pint --test",
+    "check": [
+      "@format:check",
+      "@analyse",
+      "@test"
+    ]
+  },
+  "config": {
+    "allow-plugins": {
+      "pestphp/pest-plugin": true
+    },
+    "sort-packages": true
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Anil\\InertiaDataTable\\InertiaDataTableServiceProvider"
+      ]
+    }
+  }
+}
