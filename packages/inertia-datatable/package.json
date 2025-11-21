@@ -1,0 +1,84 @@
+{
+  "name": "@anil-labs/inertia-datatable",
+  "version": "0.1.0",
+  "description": "Inertia.js data table adapters for Vue 3 and React.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    "./core": {
+      "types": "./dist/types/core/index.d.ts",
+      "import": "./dist/core.js"
+    },
+    "./vue": {
+      "types": "./dist/types/vue/index.d.ts",
+      "import": "./dist/vue.js"
+    },
+    "./react": {
+      "types": "./dist/types/react/index.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "vite build && vue-tsc --project tsconfig.build.json --declaration --emitDeclarationOnly --outDir dist/types && node scripts/copy-css.mjs",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "prebuild": "pnpm clean",
+    "verify": "node scripts/verify-package.mjs",
+    "verify:install": "node scripts/verify-package.mjs --install"
+  },
+  "peerDependencies": {
+    "@inertiajs/react": "^2.0.0 || ^3.0.0",
+    "@inertiajs/vue3": "^2.0.0 || ^3.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0",
+    "vue": "^3.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@inertiajs/react": {
+      "optional": true
+    },
+    "@inertiajs/vue3": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@inertiajs/react": "^2.0.0",
+    "@inertiajs/vue3": "^2.0.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "@vitejs/plugin-vue-jsx": "^4.2.0",
+    "@vue/runtime-dom": "^3.5.47",
+    "@vue/test-utils": "^2.6.0",
+    "jsdom": "^31.3.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.0",
+    "vue-tsc": "^2.2.0"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ]
+}

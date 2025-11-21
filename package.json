@@ -1,0 +1,45 @@
+{
+  "name": "inertia-datatable-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm --filter @anil-labs/inertia-datatable build",
+    "typecheck": "pnpm --filter @anil-labs/inertia-datatable typecheck",
+    "lint": "eslint packages docs --cache --cache-location node_modules/.cache/eslint/ --max-warnings 0",
+    "lint:fix": "eslint packages docs --fix --cache --cache-location node_modules/.cache/eslint/",
+    "format": "prettier --write \"{packages,docs}/**/*.{js,jsx,ts,tsx,mjs,cjs,mts,cts,json,jsonc,md,mdx,css,yml,yaml,html,vue}\"",
+    "format:check": "prettier --check \"{packages,docs}/**/*.{js,jsx,ts,tsx,mjs,cjs,mts,cts,json,jsonc,md,mdx,css,yml,yaml,html,vue}\"",
+    "format:php": "composer format",
+    "format:check:php": "composer format:check",
+    "test": "composer test",
+    "test:js": "pnpm --filter @anil-labs/inertia-datatable test",
+    "test:all": "composer test && pnpm test:js",
+    "verify:package": "pnpm build && pnpm --filter @anil-labs/inertia-datatable verify",
+    "verify:package:install": "pnpm build && pnpm --filter @anil-labs/inertia-datatable verify:install",
+    "verify:archive": "./scripts/verify-composer-archive.sh",
+    "analyse": "composer analyse",
+    "check:js": "pnpm lint && pnpm format:check && pnpm docs:reference:check && pnpm typecheck && pnpm test:js",
+    "check": "pnpm check:js && composer check",
+    "prepare": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks || true",
+    "docs:dev": "vitepress dev docs",
+    "docs:reference": "node scripts/generate-docs-reference.mjs",
+    "docs:reference:check": "node scripts/generate-docs-reference.mjs --check",
+    "docs:build": "pnpm docs:reference:check && vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "typescript-eslint": "^8.76.0",
+    "vitepress": "^1.6.4"
+  }
+}
