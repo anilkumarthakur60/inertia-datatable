@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Runs the cheap checks on the files you are committing: Prettier and ESLint for packages/ and docs/,
+# Pint for PHP. Skip once with `git commit --no-verify`. Installed by `pnpm install` (see "prepare").
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+staged() { git diff --cached --name-only --diff-filter=ACMR -z -- "$@" | tr '\0' '\n' | grep -v '^$' || true; }
+
+web=$(staged 'packages/*' 'docs/*' | grep -E '\.(js|jsx|ts|tsx|mjs|cjs|mts|cts|json|jsonc|md|mdx|css|yml|yaml|html|vue)$' || true)
+code=$(printf '%s\n' "$web" | grep -E '\.(js|jsx|ts|tsx|mjs|cjs|mts|cts|vue)$' || true)
+php=$(staged '*.php')
+
+status=0
+
+if [ -n "$web" ]; then
+  # shellcheck disable=SC2086
+  printf '%s\n' "$web" | xargs pnpm exec prettier --check || { echo "-> run: pnpm format" >&2; status=1; }
+fi
+
+if [ -n "$code" ]; then
+  printf '%s\n' "$code" | xargs pnpm exec eslint --max-warnings 0 || { echo "-> run: pnpm lint:fix" >&2; status=1; }
+fi
+
+if [ -n "$php" ] && [ -x vendor/bin/pint ]; then
+  printf '%s\n' "$php" | xargs vendor/bin/pint --test || { echo "-> run: composer format" >&2; status=1; }
+fi
+
+exit $status

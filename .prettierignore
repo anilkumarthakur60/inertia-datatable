@@ -1,0 +1,8 @@
+node_modules/
+vendor/
+**/dist/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+coverage/
+pnpm-lock.yaml
+composer.lock
