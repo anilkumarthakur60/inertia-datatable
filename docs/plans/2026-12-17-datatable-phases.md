@@ -18,20 +18,20 @@
 
 ## Status
 
-| Phase | Scope                                                                | Status                                                                |
-| ----- | -------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| 0     | Tooling baseline (Composer, pnpm, Vitest, build)                     | Done                                                                  |
-| 1     | State, limits, page clamp, safety tests                              | Done                                                                  |
-| 2     | Filter strategies (select, multi, boolean, text, date range, custom) | Done, tested                                                          |
-| 3     | Multi-sort, custom sorts, per-column search                          | Done, tested                                                          |
-| 4     | Server configuration and state model                                 | Done, tested                                                          |
-| 5     | Columns, hooks, projection, sources                                  | Done (Query Builder source deferred), tested                          |
-| 6     | CSV export                                                           | Done, tested                                                          |
-| 7     | JS core and headless layer                                           | Done, tested                                                          |
-| 8     | Adapter parity, building blocks, theming, i18n                       | Done, tested                                                          |
-| 9     | Packaging, CI, clean-install checks                                  | Done locally; first GitHub run pending                                |
-| 10    | Documentation and examples                                           | Done (examples verified when written; not yet automated)              |
-| 11    | Test hardening                                                       | Implemented; SQLite and MySQL pass locally, PostgreSQL CI run pending |
+| Phase | Scope                                                                | Status                                                                       |
+| ----- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| 0     | Tooling baseline (Composer, pnpm, Vitest, build)                     | Done                                                                         |
+| 1     | State, limits, page clamp, safety tests                              | Done                                                                         |
+| 2     | Filter strategies (select, multi, boolean, text, date range, custom) | Done, tested                                                                 |
+| 3     | Multi-sort, custom sorts, per-column search                          | Done, tested                                                                 |
+| 4     | Server configuration and state model                                 | Done, tested                                                                 |
+| 5     | Columns, hooks, projection, sources                                  | Done (Query Builder source deferred), tested                                 |
+| 6     | CSV export                                                           | Done, tested                                                                 |
+| 7     | JS core and headless layer                                           | Done, tested                                                                 |
+| 8     | Adapter parity, building blocks, theming, i18n                       | Done, tested                                                                 |
+| 9     | Packaging, CI, clean-install checks                                  | Done; CI green on GitHub (PHP 8.3 to 8.6, MySQL, PostgreSQL, Node 22 and 24) |
+| 10    | Documentation and examples                                           | Done (examples verified when written; not yet automated)                     |
+| 11    | Test hardening                                                       | Done; SQLite, MySQL and PostgreSQL pass in CI                                |
 
 ## Phase 4: Server configuration and state model (3.1.7, 3.1.11-12, 3.4 server 1-3, 9)
 
@@ -82,6 +82,6 @@
 
 - [x] Regression tests for filters (hostile and malformed values, relationship filters), multi-sort limits and injection attempts, per-column search, custom callbacks, pagination modes, config/name/key namespacing, row customization, and export allowlists.
 - [x] Vitest parity suite for Vue and React with accessibility assertions; package verification checks bundle isolation and exports.
-- [x] Database-aware Testbench setup and MySQL/PostgreSQL CI matrix added alongside the existing SQLite suite. The full suite passes locally on SQLite and MySQL 9.6 (which exposed and fixed table-leak failures in the edit and reorder tests); PostgreSQL has not run (no server here), so its search SQL is unit-tested (`tests/Unit/LikeTest.php`) and the hosted job is pending.
+- [x] Database-aware Testbench setup and MySQL/PostgreSQL CI matrix added alongside the existing SQLite suite. The full suite passes locally on SQLite and MySQL 9.6 (which exposed and fixed table-leak failures in the edit and reorder tests); the PostgreSQL search SQL is unit-tested (`tests/Unit/LikeTest.php`), and the hosted MySQL 8.4 and PostgreSQL 17 jobs pass on Laravel 12 and 13.
 
 Each phase ends with passing existing checks, a commit, and a short report before the next begins.

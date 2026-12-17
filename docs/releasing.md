@@ -7,7 +7,7 @@ For maintainers. One release publishes two packages from this repository with th
 - [x] Create the GitHub repository, add it as `origin`, and push. It is private for now; make it public before release. Keep CI green: the matrix covers PHP 8.3 to 8.5 (and 8.6 as experimental) on Laravel 12 and 13, plus Node 22 and 24.
 - [ ] Add `repository`, `homepage` and `bugs` to both `composer.json` (`support`) and `packages/inertia-datatable/package.json`, with the real URLs.
 - [ ] Confirm the author, license (`MIT`) and the package names are what you want public: `anil/inertia-datatable` on Packagist, `@anil-labs/inertia-datatable` on npm (a scoped package needs the npm org or user scope to exist).
-- [ ] Finish **test hardening**: the plan marks it release-blocking. The tests exist; what remains is a green PostgreSQL job on GitHub.
+- [x] Finish **test hardening**: the tests exist and the PHP, MySQL, PostgreSQL and JS jobs are green on GitHub.
 - [ ] Decide the version. The JS manifest says `0.1.0`; Composer takes its version from the git tag.
 - [ ] Submit the repository on [packagist.org](https://packagist.org) and enable the GitHub webhook so new tags are picked up automatically.
 - [ ] Log in to npm (`npm login`); consider enabling two-factor authentication for publishing.
