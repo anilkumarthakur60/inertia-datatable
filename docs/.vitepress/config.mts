@@ -3,6 +3,8 @@ import { defineConfig } from 'vitepress'
 export default defineConfig({
     title: 'Inertia DataTable',
     description: 'Server-side data tables for Laravel and Inertia.js, with Vue 3 and React.',
+    // Served from https://anilkumarthakur60.github.io/inertia-datatable/
+    base: '/inertia-datatable/',
     cleanUrls: true,
     lastUpdated: true,
     themeConfig: {

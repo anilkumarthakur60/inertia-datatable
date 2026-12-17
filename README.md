@@ -4,7 +4,7 @@ Server-side data tables for Laravel and Inertia.js, with Vue 3 and React compone
 
 You declare columns in PHP. The server validates every requested search, sort, filter and page size against those declarations, runs one query, and returns a typed payload. The Vue and React components render it, or you build your own UI on a headless hook.
 
-> **Status: pre-release (`0.1.0`, unpublished).** The feature set is complete, but automated regression tests for most features are still being written and the CI workflow has not run yet. See [Compatibility](docs/compatibility.md) for exactly what has been verified.
+> **Status: pre-release (`0.1.0`, unpublished).** The feature set is complete, but the automated tests and the CI workflow (PHP 8.3 to 8.6, MySQL, PostgreSQL, Node 22, 24 and 26) pass. See [Compatibility](docs/compatibility.md) for exactly what has been verified.
 
 ## Features
 
@@ -78,7 +78,7 @@ Search, sorting, filters and pagination work from the URL (`?q=ann&sort=-name&fi
 
 ## Documentation
 
-Browse the [VitePress documentation source](docs/index.md). To run the documentation site locally:
+Read the documentation at [anilkumarthakur60.github.io/inertia-datatable](https://anilkumarthakur60.github.io/inertia-datatable/), or browse the [VitePress source](docs/index.md). To run the documentation site locally:
 
 ```bash
 pnpm install
