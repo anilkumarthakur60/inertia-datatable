@@ -12,7 +12,7 @@
 ## Workflow
 
 ```bash
-composer install && pnpm install
+composer install && pnpm install   # needs Node 22.22+ (Vitest and jsdom require it)
 composer test        # Laravel tests
 pnpm typecheck       # TypeScript
 pnpm test:js         # Vitest
