@@ -3,6 +3,12 @@
   "description": "Server-side Laravel data tables for Inertia.js with Vue 3 and React adapters.",
   "type": "library",
   "license": "MIT",
+  "homepage": "https://anilkumarthakur60.github.io/inertia-datatable/",
+  "support": {
+    "issues": "https://github.com/anilkumarthakur60/inertia-datatable/issues",
+    "source": "https://github.com/anilkumarthakur60/inertia-datatable",
+    "docs": "https://anilkumarthakur60.github.io/inertia-datatable/"
+  },
   "keywords": [
     "laravel",
     "inertia",

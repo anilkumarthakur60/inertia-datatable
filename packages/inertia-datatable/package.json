@@ -3,6 +3,15 @@
   "version": "0.1.0",
   "description": "Inertia.js data table adapters for Vue 3 and React.",
   "license": "MIT",
+  "homepage": "https://anilkumarthakur60.github.io/inertia-datatable/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anilkumarthakur60/inertia-datatable.git",
+    "directory": "packages/inertia-datatable"
+  },
+  "bugs": {
+    "url": "https://github.com/anilkumarthakur60/inertia-datatable/issues"
+  },
   "type": "module",
   "files": [
     "dist"
