@@ -4,9 +4,9 @@ All notable changes are documented here. This project follows [Semantic Versioni
 
 ## [Unreleased]
 
-### Fixed
+## [0.1.0] - 2026-12-17
 
-- Search on PostgreSQL is now case-insensitive and works on non-text columns (it used a case-sensitive `LIKE` that failed on integer columns). SQLite and MySQL are unchanged.
+First release. Published as `anil/inertia-datatable` on Packagist and `@anil-labs/inertia-datatable` on npm.
 
 ### Added
 
@@ -44,17 +44,5 @@ All notable changes are documented here. This project follows [Semantic Versioni
 - `DataTable::maxFilters()` limit for applied filters.
 - Out-of-range pages are clamped to the last page.
 
-### Changed
-
-- **Theme audit.** Status badges and destructive buttons now follow the app's scheme and the `theme` prop (they used to follow only the operating system). A forced `theme` (`light`, `dark`, `system`) now paints its own background so the toolbar and footer stay readable inside a differently themed app, and the switch's off state meets 3:1 contrast. The light theme's focus ring is darker (`--idt-ring` `#71717a`, 4.8:1 on white; it was 2.6:1). New variables `--idt-danger-text`, `--idt-ok-text`, `--idt-warn-text`, `--idt-bad-text`.
-- **Column filters moved into the header.** `columnSearch` now shows a funnel button in each filterable header that opens that column's filter in a popover, with a dot when active. The extra search row under the header is gone, and select, multi-select, boolean and date-range filters are reachable from the header too. New `ColumnFilter` part, `funnel` icon, `columnFilter` message and `columnFilter*` class keys.
-- **Light and dark now follow the app, not the operating system.** The default `theme="auto"` is dark inside `.dark` or `[data-theme="dark"]`. Previously only `prefers-color-scheme` was used, which showed a dark table inside a light app. Use `theme="system"` for the old behavior.
-- **UI redesign in the style of shadcn/ui.** Neutral zinc palette, bordered rounded table, outline/ghost/primary buttons, icon sort indicators, a custom select, toned status badges, and light and dark themes. The `--idt-*` variables keep their names; the defaults changed, and new ones were added (`--idt-hover`, `--idt-primary`, `--idt-primary-text`, `--idt-ring`, `--idt-overlay`).
-- **Filters moved into a side sheet** opened by a Filters button with an active-count badge (modal dialog with focus trap, Escape/overlay close and focus return). Filters no longer render inline in the toolbar.
-- Footer restructured: result range or "N of M row(s) selected.", rows per page, page indicator and Previous/Next. The `Pagination` building block now renders only the page indicator and buttons; the range text is the new `Summary` part and `PageSize` sits in the footer. Export and Columns moved to the right of the toolbar.
-- New building blocks `FiltersSheet`, `Sheet`, `Summary` and `Icon`; new `classNames` regions, `messages` keys (`filters`, `filtersTitle`, `filtersDescription`, `showResults`, `close`, `selectionSummary`) and snapshot field `activeFilters`; core exports `icons`, `focusableIn` and `trapTab`.
-- `DataTablePayload<Row>`, `useDataTable` and the components now accept any object row type, including TypeScript `interface`s (previously only types assignable to `Record<string, unknown>`).
-- Type declarations now ship under `dist/types/` with explicit `.js` import extensions, so TypeScript resolves them under `moduleResolution` `bundler` and `NodeNext` (previously the `core` declarations collided with the `core.js` bundle).
-- Clicking a sortable header now cycles ascending, descending, then off (Shift+click adds a secondary sort); previously it only toggled between ascending and descending.
-- Internal restructure: state resolution and query application moved into `State/`, `Query/` and `Support/` (internal, not public API).
-- JS package: framework-neutral code moved to `src/core`; CSS is built to `dist/style.css`; Vue declarations are generated.
+[Unreleased]: https://github.com/anilkumarthakur60/inertia-datatable/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/anilkumarthakur60/inertia-datatable/releases/tag/v0.1.0
