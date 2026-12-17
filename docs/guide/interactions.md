@@ -4,6 +4,8 @@ Four interactions work on a row without leaving the table: **switches**, **inlin
 
 ## Edit cells in place
 
+![A post title being edited in place in the first row](/screenshots/inline-edit.png)
+
 Mark columns and give the table one save route.
 
 ```php
@@ -60,6 +62,8 @@ Protect the route exactly like the table route (middleware, policies). For per-u
 
 ## Expand chevron
 
+![The first row expanded to show a description below it](/screenshots/expanded-row.png)
+
 ```tsx
 <DataTable table={posts} expandToggle renderExpanded={(row) => <Details row={row} />} />
 ```
@@ -67,6 +71,8 @@ Protect the route exactly like the table route (middleware, policies). For per-u
 Vue uses `expand-toggle` and the `expanded` slot. The chevron opens and closes the panel and sets `aria-expanded`. You can still control rows yourself with `expanded`.
 
 ## Row menu
+
+![The row menu open with a Copy title action and a destructive Archive post action](/screenshots/row-actions.png)
 
 ```tsx
 <DataTable

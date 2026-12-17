@@ -2,6 +2,8 @@
 
 Server-side data tables for Laravel and Inertia.js, with Vue 3 and React components.
 
+![Inertia DataTable in the light theme](docs/public/screenshots/table-light.png)
+
 You declare columns in PHP. The server validates every requested search, sort, filter and page size against those declarations, runs one query, and returns a typed payload. The Vue and React components render it, or you build your own UI on a headless hook.
 
 > **Status: pre-release (`0.1.0`, unpublished).** The feature set is complete, but the automated tests and the CI workflow (PHP 8.3 to 8.6, MySQL, PostgreSQL, Node 22, 24 and 26) pass. See [Compatibility](docs/compatibility.md) for exactly what has been verified.

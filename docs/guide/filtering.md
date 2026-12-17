@@ -21,6 +21,16 @@ Column::make('x')->filter(new MyFilter());   // any Contracts\Filter
 | `dateRangeFilter`     | `filters[created_at][from]=2026-01-01&filters[created_at][to]=2026-01-31` | `{"from":"2026-01-01","to":"2026-01-31"}` | Strict `Y-m-d`. Either bound is optional. Reversed bounds are swapped. Inclusive (`whereDate`).                                                    |
 | `filterUsing`         | `filters[email]=gmail`                                                    | `"gmail"`                                 | Your closure only runs for a value in your option list.                                                                                            |
 
+## In the interface
+
+Every filterable column gets a funnel button in its header that opens that column's own control. A dot marks an active filter.
+
+![A column filter popover open from the Status header funnel](/screenshots/column-filter.png)
+
+The Filters button opens a side sheet with every filter at once. Changes apply immediately.
+
+![The filters side sheet with a text filter, category checkboxes, status and featured selects and a date range](/screenshots/filters-sheet.png)
+
 ## Limits
 
 - `DataTable::maxFilters(int)` caps how many filters are applied from one request (default 20).

@@ -25,6 +25,14 @@ features:
       details: Relationship columns, multi-sort, typed filters, cursor pagination, infinite scrolling, CSV export, selection, inline editing and toggles, row menus, drag-to-reorder, light and dark themes, translations and accessible controls.
 ---
 
+## Preview
+
+![A table with search, filters, header column filters, a serial-number column, status badges, switches, row menus and pagination, in the default light theme](/screenshots/table-light.png)
+
+The same table in the dark theme with a custom brand color and two rows selected:
+
+![The table in the dark theme with a purple brand color, two selected rows and a selection bar](/screenshots/table-dark-brand.png)
+
 ## Documentation
 
 The package is pre-release. Check [Compatibility](/compatibility) for the distinction between declared support and what has been verified.

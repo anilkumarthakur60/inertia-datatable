@@ -2,6 +2,8 @@
 
 Vue 3 and React table components for the Laravel `anil/inertia-datatable` package.
 
+![Inertia DataTable in the light theme](https://raw.githubusercontent.com/anilkumarthakur60/inertia-datatable/main/docs/public/screenshots/table-light.png)
+
 Install this package and the adapter used by your application:
 
 ```bash

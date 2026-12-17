@@ -4,6 +4,8 @@ The built-in `DataTable` is composed from exported building blocks, so you can u
 
 ## The composed table
 
+![The composed table in the light theme](/screenshots/table-light.png)
+
 ```tsx
 <DataTable
     table={users}
@@ -119,6 +121,8 @@ Both adapters export the parts the table is made of: `SearchBox`, `FiltersSheet`
 
 ## Text, locale and direction
 
+![The table with French labels and French date formats](/screenshots/french.png)
+
 Every built-in string is in `messages` (all 73 keys are listed in the [messages reference](/reference/messages)); override any subset and the rest stay English:
 
 ```ts
@@ -133,6 +137,8 @@ Every built-in string is in `messages` (all 73 keys are listed in the [messages 
 The full key list is `defaultMessages` in `@anil-labs/inertia-datatable/core`.
 
 ## Styling
+
+![The table in the dark theme with a purple brand color set through the colors prop](/screenshots/table-dark-brand.png)
 
 **CSS variables.** Override on `.idt` or any ancestor:
 
